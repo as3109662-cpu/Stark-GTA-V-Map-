@@ -1,0 +1,19 @@
+{
+  "name": "Ocean Drive — Sunrise",
+  "short_name": "Ocean Drive",
+  "description": "Walk, ride and drive Ocean Drive in a mobile-friendly 3D Miami Beach open world with traffic, NPCs, cars, ocean and sunrise weather.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1a1936",
+  "theme_color": "#c9b7a4",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
