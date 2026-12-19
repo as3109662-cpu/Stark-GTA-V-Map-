@@ -1,0 +1,38 @@
+name: Import Ocean Drive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-ocean-drive.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import Ocean Drive source
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/StarKnightt/ocean-drive.git /tmp/ocean-drive
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github/workflows/import-ocean-drive.yml' \
+            /tmp/ocean-drive/ ./
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Already up to date"
+          else
+            git commit -m "Import Ocean Drive game source"
+            git push origin HEAD:main
+          fi
