@@ -32,14 +32,19 @@ jobs:
           index = Path('dist/index.html')
           html = index.read_text(encoding='utf-8')
           tags = (
-              '<link rel="manifest" href="./manifest.webmanifest" />\n'
+              '    <link rel="manifest" href="./manifest.webmanifest" />\n'
               '    <meta name="theme-color" content="#c9b7a4" />\n'
               '    <meta name="apple-mobile-web-app-title" content="Ocean Drive" />\n'
               '    <link rel="apple-touch-icon" href="./icon.svg" />\n'
           )
           if 'rel="manifest"' not in html:
-              html = html.replace('</head>', tags + '  </head>', 1)
+              marker = '<head>'
+              if marker not in html:
+                  raise SystemExit('Could not find <head> in dist/index.html')
+              html = html.replace(marker, marker + '\n' + tags, 1)
               index.write_text(html, encoding='utf-8')
+          if 'rel="manifest"' not in index.read_text(encoding='utf-8'):
+              raise SystemExit('Manifest link injection failed')
           PY
       - name: Publish production build to gh-pages
         run: |
