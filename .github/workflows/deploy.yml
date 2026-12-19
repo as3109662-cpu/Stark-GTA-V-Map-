@@ -49,8 +49,8 @@ jobs:
       - name: Package downloadable build
         run: |
           set -euo pipefail
-          (cd dist && zip -qr /tmp/ocean-drive-high-mobile.zip .)
-          ls -lh /tmp/ocean-drive-high-mobile.zip
+          (cd dist && zip -qr /tmp/ocean-drive-mobile.zip .)
+          ls -lh /tmp/ocean-drive-mobile.zip
       - name: Publish production build to gh-pages
         run: |
           set -euo pipefail
@@ -70,9 +70,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          ASSET="/tmp/ocean-drive-high-mobile.zip"
-          TITLE="Ocean Drive Mobile — High Graphics"
-          NOTES="High-graphics mobile build. Download the ZIP, unzip it, and serve index.html from any static web server."
+          ASSET="/tmp/ocean-drive-mobile.zip"
+          TITLE="Ocean Drive Mobile — Medium Graphics"
+          NOTES="Medium-graphics mobile build with optional high/low quality via URL query. Download the ZIP, unzip it, and serve index.html from any static web server."
           if gh release view mobile-latest >/dev/null 2>&1; then
             gh release upload mobile-latest "$ASSET" --clobber
             gh release edit mobile-latest --title "$TITLE" --notes "$NOTES"
@@ -83,3 +83,4 @@ jobs:
               --notes "$NOTES" \
               --latest
           fi
+          gh release delete-asset mobile-latest ocean-drive-high-mobile.zip --yes >/dev/null 2>&1 || true
