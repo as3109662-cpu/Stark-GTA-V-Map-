@@ -1,0 +1,10 @@
+node_modules
+dist
+shots
+.perf/
+blender/_raw/
+__pycache__/
+*.blend1
+assets/mixamo/**/*.fbx
+assets/mixamo/_tmp/
+output
