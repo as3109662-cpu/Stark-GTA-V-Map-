@@ -1,7 +1,7 @@
 // Quality tier, decided once at startup before anything is built.
-//   high   - default on every device: the full reference look
-//   medium - optional fallback for weaker hardware
-//   low    - optional fallback for phones and software renderers
+//   high   - optional full reference look for strong hardware
+//   medium - default on every device: balanced mobile-friendly look
+//   low    - optional fallback for weaker phones and software renderers
 // Override with ?quality=low|medium|high. ?shot mode always uses 'high' (screenshot harness).
 const params = new URLSearchParams(location.search);
 
@@ -77,7 +77,7 @@ const TIERS = {
 
 const d = detect();
 const forced = params.get('shot') === '1' ? 'high' : params.get('quality');
-const tier = TIERS[forced] ? forced : 'high';
+const tier = TIERS[forced] ? forced : 'medium';
 
 export const QUALITY = { tier, detected: d.tier, gpu: d.gpu, why: d.why, ...TIERS[tier] };
 // a strong desktop GPU driving up to ~1080p native: the 8192 sun map (same filter)
