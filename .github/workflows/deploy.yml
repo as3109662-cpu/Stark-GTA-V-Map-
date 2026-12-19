@@ -25,6 +25,22 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - run: npm run build
+      - name: Inject mobile install metadata
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          index = Path('dist/index.html')
+          html = index.read_text(encoding='utf-8')
+          tags = (
+              '<link rel="manifest" href="./manifest.webmanifest" />\n'
+              '    <meta name="theme-color" content="#c9b7a4" />\n'
+              '    <meta name="apple-mobile-web-app-title" content="Ocean Drive" />\n'
+              '    <link rel="apple-touch-icon" href="./icon.svg" />\n'
+          )
+          if 'rel="manifest"' not in html:
+              html = html.replace('</head>', tags + '  </head>', 1)
+              index.write_text(html, encoding='utf-8')
+          PY
       - name: Publish production build to gh-pages
         run: |
           set -euo pipefail
